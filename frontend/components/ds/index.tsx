@@ -578,7 +578,11 @@ export function ProductCard({
             ))}
           </div>
         )}
-        {rating != null && <Rating value={rating} count={reviews} size={12} />}
+        {rating != null && rating > 0 && reviews != null && reviews > 0 ? (
+          <Rating value={rating} count={reviews} size={12} />
+        ) : (
+          <span style={{ fontSize: 12, color: "var(--text-muted)" }}>Chưa có đánh giá</span>
+        )}
         <div style={{ marginTop: 2 }}>
           <Price value={price} compareAt={compareAt} />
         </div>

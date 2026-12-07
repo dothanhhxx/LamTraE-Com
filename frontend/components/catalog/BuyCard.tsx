@@ -93,12 +93,16 @@ export function BuyCard({ p }: { p: Product }) {
           </div>
         )}
 
-        {/* Đánh giá sao gọn gàng */}
-        {p.rating != null && (
+        {/* Đánh giá sao gọn gàng — chỉ hiện sao khi có đánh giá thật từ database */}
+        {p.reviews > 0 && p.rating > 0 ? (
           <div className="lt-compact-rating">
             <span className="lt-compact-star">★</span>
             <strong>{p.rating.toFixed(1)}</strong>
             <span>({p.reviews})</span>
+          </div>
+        ) : (
+          <div className="lt-compact-rating">
+            <span>Chưa có đánh giá</span>
           </div>
         )}
 
@@ -139,7 +143,7 @@ export function FeaturedProduct({ p }: { p: Product }) {
         <img src={photo(p.ph)} alt="" decoding="async" fetchPriority="high" />
       </Link>
       <div className="lt-feature-info">
-        <span className="lt-feature-eyebrow">{p.kind} · Được mua nhiều nhất</span>
+        <span className="lt-feature-eyebrow">{p.kind} · Sản phẩm nổi bật</span>
         <h2 id="sp-noi-bat" className="lt-feature-name">{p.name}</h2>
         {kws.length > 0 && (
           <div className="lt-compact-keywords">

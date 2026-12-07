@@ -258,7 +258,11 @@ export default function Landing({ products }: { products?: Product[] } = {}) {
                     <Link href={`/san-pham/${tea.slug}`} className="lt-card-name" style={{ color: "inherit", textDecoration: "none" }}>{tea.name}</Link>
                   </h3>
                   <div style={{ fontSize: 15, color: "var(--tra-500)" }}>{tea.note}</div>
-                  <Rating value={tea.rating} count={tea.reviews} />
+                  {tea.reviews > 0 && tea.rating > 0 ? (
+                    <Rating value={tea.rating} count={tea.reviews} />
+                  ) : (
+                    <span style={{ fontSize: 13, color: "var(--text-muted)" }}>Chưa có đánh giá</span>
+                  )}
                 </div>
                 <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: "var(--text-body)", textWrap: "pretty" }}>{tea.desc}</p>
                 {tea.fixed ? (

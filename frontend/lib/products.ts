@@ -72,7 +72,7 @@ const STORE_TIP = "Giữ trong túi zip hoặc hũ kín, để nơi khô mát, t
 export const PRODUCTS: Product[] = [
   {
     slug: "tra-dinh-sen", name: "Trà Đinh Sen", category: "tra-sen", kind: "Trà sen", note: "Hương sen dịu, hậu ngọt kéo dài",
-    base: 559000, rating: 4.9, reviews: 88, sold: 410, addedAt: "2026-03-02", origin: "Tân Cương · Thái Nguyên",
+    base: 559000, rating: 0, reviews: 0, sold: 0, addedAt: "2026-03-02", origin: "Tân Cương · Thái Nguyên",
     ph: "/assets/products/tra-dinh-sen-1.webp",
     standardPh: "/assets/products/tra-dinh-sen-7.webp",
     gallery: [
@@ -99,7 +99,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "tra-moc-cau", name: "Trà Móc Câu", category: "tra-xanh", kind: "Trà xanh", note: "Hương cốm non, chát dịu",
-    base: 219000, rating: 4.7, reviews: 142, sold: 980, addedAt: "2025-11-10", origin: "Tân Cương · Thái Nguyên",
+    base: 219000, rating: 0, reviews: 0, sold: 0, addedAt: "2025-11-10", origin: "Tân Cương · Thái Nguyên",
     ph: "/assets/products/tra-moc-cau-1.webp", standardPh: "/assets/products/tra-moc-cau-pho-thong.webp",
     gallery: [
       { ph: "/assets/products/tra-moc-cau-2.webp", alt: "Hộp Trà Móc Câu trên bệ đá giữa núi đồi" },
@@ -121,7 +121,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "tra-non-tom", name: "Trà Nõn Tôm", category: "tra-xanh", kind: "Trà xanh", note: "Nước xanh trong, vị thanh",
-    base: 249000, rating: 4.8, reviews: 64, sold: 520, addedAt: "2026-01-15", origin: "Tân Cương · Thái Nguyên",
+    base: 249000, rating: 0, reviews: 0, sold: 0, addedAt: "2026-01-15", origin: "Tân Cương · Thái Nguyên",
     ph: "/assets/products/tra-non-tom-1.webp", standardPh: "/assets/products/tra-non-tom-pho-thong.webp",
     gallery: [
       { ph: "/assets/products/tra-non-tom-2.webp", alt: "Hộp Trà Nõn Tôm mở nắp, búp trà và hoa trà bay lên" },
@@ -144,7 +144,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "dinh-thuong-hang", name: "Đinh Thượng Hạng", category: "thuong-hang", kind: "Thượng hạng", note: "Búp nhỏ nhất, vị sâu",
-    base: 480000, rating: 5.0, reviews: 31, sold: 140, isNew: true, addedAt: "2026-09-20", origin: "Đồi chè Tân Cương", ph: "dinhth", standardPh: "/assets/products/tra-dinh-pho-thong.webp",
+    base: 480000, rating: 0, reviews: 0, sold: 0, isNew: true, addedAt: "2026-09-20", origin: "Đồi chè Tân Cương", ph: "dinhth", standardPh: "/assets/products/tra-dinh-pho-thong.webp",
     gallery: [{ ph: "hero", alt: "Đồi chè Tân Cương lúc sáng sớm" }],
     desc: "Phần búp nhỏ nhất của cây chè, cánh nhọn như đinh. Dành cho người sành trà và những dịp đặc biệt.",
     purposes: ["bieu-tang"], occasions: ["tet", "20-10"],
@@ -163,7 +163,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "tra-nhai", name: "Trà Nhài", category: "tra-xanh", kind: "Trà ướp hoa", note: "Thơm hoa nhài, vị thanh mát",
-    base: 289000, rating: 5.0, reviews: 0, sold: 0, isNew: true, addedAt: "2026-11-11", origin: "Tân Cương · Thái Nguyên",
+    base: 289000, rating: 0, reviews: 0, sold: 0, isNew: true, addedAt: "2026-11-11", origin: "Tân Cương · Thái Nguyên",
     ph: "/assets/products/tra-nhai-1.webp", standardPh: "/assets/products/tra-nhai-pho-thong.webp",
     gallery: [
       { ph: "/assets/products/tra-nhai-2.webp", alt: "Hộp Trà Nhài mở nắp, búp trà và hoa nhài bay lên" },
@@ -186,7 +186,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "tra-thanh-nhiet-duong-tam", name: "Trà Thanh Nhiệt Dưỡng Tâm", category: "tra-thao-moc", kind: "Trà thảo mộc", note: "Hoa cúc, táo đỏ, quế, gừng",
-    base: 180000, rating: 5.0, reviews: 0, sold: 0, isNew: true, addedAt: "2026-11-11", origin: "Thảo mộc Việt · Thái Nguyên",
+    base: 180000, rating: 0, reviews: 0, sold: 0, isNew: true, addedAt: "2026-11-11", origin: "Thảo mộc Việt · Thái Nguyên",
     ph: "/assets/products/tra-thanh-nhiet-duong-tam-1.webp",
     gallery: [],
     desc: "Trà xanh Thái Nguyên phối cùng hoa cúc, táo đỏ, kỷ tử, quế và gừng, 100% nguyên liệu tự nhiên. Vị thanh, ấm nhẹ, ngọt dịu tự nhiên, hợp uống buổi chiều hoặc sau bữa ăn.",
@@ -203,7 +203,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "hop-qua-trao-gui", name: "Hộp quà Trao Gửi", category: "qua-tang", kind: "Quà tặng", note: "Gói sẵn, kèm thiệp viết tay",
-    base: 650000, fixed: true, rating: 4.9, reviews: 53, sold: 260, addedAt: "2026-08-01", origin: "Bộ quà tặng", ph: "hopqua",
+    base: 650000, fixed: true, rating: 0, reviews: 0, sold: 0, addedAt: "2026-08-01", origin: "Bộ quà tặng", ph: "hopqua",
     gallery: [{ ph: "sen", alt: "Trà Đinh Sen trong hộp quà" }, { ph: "nontom", alt: "Trà Nõn Tôm trong hộp quà" }],
     desc: "Đinh Sen 150g, Nõn Tôm 150g và kẹo lạc trà xanh trong hộp sơn mài. Miễn phí gói quà cho đơn từ 500.000₫.",
     purposes: ["bieu-tang"], occasions: ["tet", "trung-thu", "20-10", "tan-gia"],
@@ -225,7 +225,7 @@ export const PRODUCTS: Product[] = [
     base: 390000,
     compareAt: 420000,
     fixed: false,
-    rating: 5,
+    rating: 0,
     reviews: 0,
     sold: 0,
     isNew: true,
@@ -258,7 +258,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "tra-tui-loc-tan-cuong", name: "Trà Túi Lọc Tân Cương", category: "tra-xanh", kind: "Trà túi lọc", note: "Hương dịu tự nhiên, pha nhanh",
-    base: 95000, fixed: true, unit: "Hộp 20 túi lọc", rating: 5.0, reviews: 0, sold: 0, isNew: true, addedAt: "2026-11-11", origin: "Tân Cương · Thái Nguyên",
+    base: 95000, fixed: true, unit: "Hộp 20 túi lọc", rating: 0, reviews: 0, sold: 0, isNew: true, addedAt: "2026-11-11", origin: "Tân Cương · Thái Nguyên",
     ph: "/assets/products/tra-tui-loc-tan-cuong-1.webp",
     gallery: [],
     desc: "Trà xanh Tân Cương đóng túi lọc, hương tự nhiên dịu nhẹ, vị chát nhẹ và hậu ngọt êm. Chỉ cần thả túi vào cốc nước nóng, tiện cho giờ làm việc và những chuyến đi.",
@@ -274,7 +274,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "matcha-bot-tra-xanh", name: "Matcha Bột Trà Xanh", category: "tra-xanh", kind: "Bột trà xanh", note: "Vị trà xanh đậm, bột mịn",
-    base: 220000, fixed: true, unit: "Hộp giấy tròn", rating: 5.0, reviews: 0, sold: 0, isNew: true, addedAt: "2026-11-11", origin: "Lam Trà · Thái Nguyên",
+    base: 220000, fixed: true, unit: "Hộp giấy tròn", rating: 0, reviews: 0, sold: 0, isNew: true, addedAt: "2026-11-11", origin: "Lam Trà · Thái Nguyên",
     ph: "/assets/products/matcha-1.webp",
     gallery: [],
     desc: "Bột trà xanh xay mịn, vị trà xanh đậm, chát nhẹ, khi đánh lên cho lớp nước mượt. Dùng để pha matcha nóng, matcha latte hoặc làm bánh.",
@@ -291,7 +291,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "hop-qua-lam-tra", name: "Hộp quà Lam Trà", category: "qua-tang", kind: "Quà tặng", note: "Hai loại trà hằng ngày, kèm thiệp",
-    base: 450000, fixed: true, unit: "Hộp quà", rating: 5.0, reviews: 0, sold: 0, isNew: true, addedAt: "2026-11-11", origin: "Bộ quà tặng",
+    base: 450000, fixed: true, unit: "Hộp quà", rating: 0, reviews: 0, sold: 0, isNew: true, addedAt: "2026-11-11", origin: "Bộ quà tặng",
     ph: "/assets/products/hop-qua-lam-tra-1.webp",
     gallery: [],
     desc: "Hộp quà gồm hai loại trà thuộc dòng trà hằng ngày của Lam Trà, đặt trong hộp giấy cứng có họa tiết lấy cảm hứng từ văn hóa trà Thái Nguyên. Kèm thiệp chúc và mã QR kể câu chuyện văn hóa trà, hợp để biếu tặng.",
@@ -365,7 +365,6 @@ export function related(p: Product, n = 4) {
 export function badgeOf(p: Product): { label: string; tone: "sale" | "new" | "accent" } | undefined {
   if (p.compareAt) return { label: "Ưu đãi", tone: "sale" };
   if (p.isNew) return { label: "Mới", tone: "new" };
-  if (p.sold > 500) return { label: "Bán chạy", tone: "accent" };
   return undefined;
 }
 

@@ -147,9 +147,15 @@ export default function ProductDetail({ product: p }: { product: Product }) {
             </div>
             <div style={{ fontSize: 15, color: "var(--tra-500)" }}>{p.note}</div>
             <div style={{ display: "flex", gap: 12, alignItems: "center", fontSize: 13, color: "var(--text-muted)" }}>
-              <a href="#danh-gia" style={{ color: "inherit", textDecoration: "none" }}><Rating value={p.rating} count={p.reviews} /></a>
-              <span>·</span>
-              <span>Đã bán {p.sold}</span>
+              <a href="#danh-gia" style={{ color: "inherit", textDecoration: "none" }}>
+                {p.reviews > 0 && p.rating > 0 ? <Rating value={p.rating} count={p.reviews} /> : <span>Chưa có đánh giá</span>}
+              </a>
+              {p.sold > 0 && (
+                <>
+                  <span>·</span>
+                  <span>Đã bán {p.sold}</span>
+                </>
+              )}
             </div>
           </div>
 

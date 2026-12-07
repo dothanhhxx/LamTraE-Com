@@ -4,7 +4,6 @@ import ProductDetail from "@/components/catalog/ProductDetail";
 import JsonLd from "@/components/shell/JsonLd";
 import { Breadcrumbs } from "@/components/shell/PageHeader";
 import { PRODUCTS, getCategory, maxQtyOf, photo, priceOf } from "@/lib/products";
-import { reviewsOf } from "@/lib/reviews";
 import { SITE } from "@/lib/site";
 import { ProductApiService } from "@/services/products.api";
 
@@ -22,8 +21,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   return { title: p.name, description: p.desc, alternates: { canonical: `/san-pham/${p.slug}` }, openGraph: { title: p.name, description: p.note, images: [photo(p.ph)] } };
 }
-
-const toIso = (d: string) => d.split("/").reverse().join("-");
 
 export default async function ProductPage({ params }: Props) {
   const slug = (await params).slug;
@@ -47,14 +44,9 @@ export default async function ProductPage({ params }: Props) {
           image: [p.ph, ...p.gallery.map((g) => g.ph)].map((x) => SITE.url + photo(x)),
           brand: { "@type": "Brand", name: SITE.name },
           category: p.kind,
-          aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.reviews },
-          review: reviewsOf(p.slug).map((r) => ({
-            "@type": "Review",
-            author: { "@type": "Person", name: r.name },
-            datePublished: toIso(r.date),
-            reviewBody: r.text,
-            reviewRating: { "@type": "Rating", ratingValue: r.stars, bestRating: 5 },
-          })),
+          ...(p.reviews > 0 && p.rating > 0
+            ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.reviews } }
+            : {}),
           offers: {
             "@type": "Offer",
             url,

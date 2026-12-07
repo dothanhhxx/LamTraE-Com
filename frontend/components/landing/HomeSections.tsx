@@ -13,9 +13,9 @@ const section = { paddingTop: "clamp(40px,5vw,64px)", paddingBottom: "clamp(40px
 
 export default function HomeSections({ products }: { products?: Product[] } = {}) {
   const allProducts = products && products.length > 0 ? products : PRODUCTS;
-  const reviewTotal = allProducts.reduce((s, p) => s + p.reviews, 0) || 1;
-  const avg = allProducts.reduce((s, p) => s + p.rating * p.reviews, 0) / reviewTotal;
-  const sellers = [...allProducts].sort((a, b) => b.sold - a.sold).slice(0, 4);
+  const reviewTotal = allProducts.reduce((s, p) => s + p.reviews, 0);
+  const avg = reviewTotal > 0 ? allProducts.reduce((s, p) => s + p.rating * p.reviews, 0) / reviewTotal : 0;
+  const sellers = [...allProducts].slice(0, 4);
 
   return (
     <>
@@ -24,13 +24,14 @@ export default function HomeSections({ products }: { products?: Product[] } = {}
         <CategoryRail />
       </section>
 
-      <section aria-labelledby="ban-chay" className="lt-bg-veil">
+      <section aria-labelledby="noi-bat" className="lt-bg-veil">
         <div className="lt-container" style={section}>
-          <SectionTitle id="ban-chay" eyebrow="Được mua nhiều" title="Trà bán chạy" action={<Link href="/san-pham?sap-xep=ban-chay" style={{ fontSize: 14 }}>Xem thêm</Link>} />
+          <SectionTitle id="noi-bat" eyebrow="Gợi ý từ Lam Trà" title="Bộ sưu tập trà nổi bật" action={<Link href="/san-pham" style={{ fontSize: 14 }}>Xem thêm</Link>} />
           <TeaGrid products={sellers} />
         </div>
       </section>
 
+      {reviewTotal > 0 && TESTIMONIALS.length > 0 && (
       <section aria-labelledby="khach-noi" className="lt-bg-ink">
       <div className="lt-container" style={section}>
         <SectionTitle
@@ -61,6 +62,7 @@ export default function HomeSections({ products }: { products?: Product[] } = {}
         </div>
       </div>
       </section>
+      )}
 
       <section aria-labelledby="tra-dam" className="lt-container lt-talk" style={{ ...section, paddingBottom: "clamp(64px,7vw,104px)" }}>
         <header className="lt-talk-head">

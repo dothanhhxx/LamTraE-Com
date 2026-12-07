@@ -23,7 +23,6 @@ const PRICES = [
 
 const SORTS: { value: string; label: string; cmp: (a: Product, b: Product) => number }[] = [
   { value: "", label: "Nổi bật", cmp: (a, b) => b.rating * b.reviews - a.rating * a.reviews },
-  { value: "ban-chay", label: "Bán chạy", cmp: (a, b) => b.sold - a.sold },
   { value: "moi-nhat", label: "Mới nhất", cmp: (a, b) => b.addedAt.localeCompare(a.addedAt) },
   { value: "gia-tang", label: "Giá thấp đến cao", cmp: (a, b) => priceOf(a) - priceOf(b) },
   { value: "gia-giam", label: "Giá cao đến thấp", cmp: (a, b) => priceOf(b) - priceOf(a) },
