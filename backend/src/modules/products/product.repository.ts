@@ -31,14 +31,29 @@ export class ProductRepository {
       if (idx < 0) {
         merged.push({ ...def, active: true, deleted: false });
         changed = true;
-      } else if (merged[idx].deleted || merged[idx].active === false) {
-        // Khôi phục lại nếu bị xóa nhầm hoặc ẩn khiến danh mục trống
-        merged[idx] = { ...def, ...merged[idx], active: true, deleted: false };
-        changed = true;
-      } else if (def.standardPh && !merged[idx].standardPh) {
-        // Bổ sung ảnh hộp phổ thông (hạng Tiêu chuẩn), giữ nguyên giá/tồn kho đã chỉnh
-        merged[idx] = { ...merged[idx], standardPh: def.standardPh };
-        changed = true;
+      } else {
+        const cur = merged[idx];
+        const next: Product = { ...cur };
+        let itemChanged = false;
+        if (cur.deleted || cur.active === false) {
+          Object.assign(next, def, cur, { active: true, deleted: false });
+          itemChanged = true;
+        }
+        if (def.standardPh && !cur.standardPh) {
+          next.standardPh = def.standardPh;
+          itemChanged = true;
+        }
+        // Xóa số đánh giá/đã bán ảo lưu cũ trong DB (số liệu thật được tính động từ bảng orders & messages)
+        if (cur.rating !== 0 || cur.reviews !== 0 || cur.sold !== 0) {
+          next.rating = 0;
+          next.reviews = 0;
+          next.sold = 0;
+          itemChanged = true;
+        }
+        if (itemChanged) {
+          merged[idx] = next;
+          changed = true;
+        }
       }
     }
 
@@ -63,7 +78,7 @@ export class ProductRepository {
     const now = new Date().toISOString().slice(0, 10);
     const fullProduct: Product = {
       ...product,
-      rating: product.rating ?? 5.0,
+      rating: product.rating ?? 0,
       reviews: product.reviews ?? 0,
       sold: product.sold ?? 0,
       addedAt: product.addedAt || now,

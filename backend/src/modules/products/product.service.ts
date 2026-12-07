@@ -1,15 +1,57 @@
 import { ProductRepository } from "./product.repository.js";
+import { MessageRepository } from "../messages/message.repository.js";
+import { OrderRepository } from "../orders/order.repository.js";
 import type { Product } from "../../shared/types/product.types.js";
 
 export class ProductService {
+  /** Tính rating, reviews, sold thực tế từ database (messages loại danh-gia và orders đã hoàn thành) */
+  private static async attachLiveStats(products: Product[]): Promise<Product[]> {
+    try {
+      const [messages, orders] = await Promise.all([
+        MessageRepository.findAll(),
+        OrderRepository.findAll(),
+      ]);
+
+      const reviewStats = new Map<string, { sum: number; count: number }>();
+      for (const m of messages) {
+        if (m.type !== "danh-gia" || !m.product) continue;
+        const stars = Math.max(1, Math.min(5, Number(m.stars) || 5));
+        const prev = reviewStats.get(m.product) ?? { sum: 0, count: 0 };
+        prev.sum += stars;
+        prev.count += 1;
+        reviewStats.set(m.product, prev);
+      }
+
+      const soldMap = new Map<string, number>();
+      for (const o of orders) {
+        // Chỉ tính đơn đã hoàn thành (status === 3)
+        if (o.status !== 3) continue;
+        for (const it of o.items || []) {
+          soldMap.set(it.slug, (soldMap.get(it.slug) ?? 0) + (Number(it.qty) || 0));
+        }
+      }
+
+      return products.map((p) => {
+        const rs = reviewStats.get(p.slug);
+        const reviews = rs ? rs.count : 0;
+        const rating = rs && rs.count > 0 ? Math.round((rs.sum / rs.count) * 10) / 10 : 0;
+        const sold = soldMap.get(p.slug) ?? 0;
+        return { ...p, rating, reviews, sold };
+      });
+    } catch {
+      return products.map((p) => ({ ...p, rating: 0, reviews: 0, sold: 0 }));
+    }
+  }
+
   /** Lấy danh sách sản phẩm (storefront: chỉ lấy active, admin: lấy toàn bộ trừ deleted) */
   static async getAllProducts(includeInactive = false): Promise<Product[]> {
     const list = await ProductRepository.findAll();
-    return list.filter((p) => {
+    const filtered = list.filter((p) => {
       if (p.deleted) return false;
       if (!includeInactive && p.active === false) return false;
       return true;
     });
+    return this.attachLiveStats(filtered);
   }
 
   /** Lấy chi tiết một sản phẩm theo slug */
@@ -17,7 +59,8 @@ export class ProductService {
     const p = await ProductRepository.findBySlug(slug);
     if (!p || p.deleted) return null;
     if (!includeInactive && p.active === false) return null;
-    return p;
+    const [withStats] = await this.attachLiveStats([p]);
+    return withStats;
   }
 
   /** Thêm mới một sản phẩm */
@@ -56,7 +99,7 @@ export class ProductService {
       compareAt: data.compareAt ? Number(data.compareAt) : undefined,
       standardBase: data.standardBase ? Number(data.standardBase) : undefined,
       fixed: !!data.fixed,
-      rating: data.rating || 5.0,
+      rating: data.rating ?? 0,
       reviews: data.reviews || 0,
       sold: data.sold || 0,
       isNew: data.isNew !== undefined ? data.isNew : true,
