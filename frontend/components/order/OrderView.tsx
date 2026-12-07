@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Badge, Button, CopyButton, Icon, OrderTracker, Panel } from "@/components/ds";
+import { Badge, Button, CopyButton, Icon, Input, OrderTracker, Panel } from "@/components/ds";
 import { postJSON } from "@/lib/api";
 import { useCart } from "@/lib/cart";
 import { formatDateTime, type Order } from "@/lib/checkout";
@@ -32,6 +32,120 @@ function PayBlock({ order, onClaimed }: { order: Order; onClaimed: (at: string) 
         <Button onClick={claim} disabled={busy} iconLeft="check">{busy ? "Đang gửi…" : "Tôi đã chuyển khoản"}</Button>
       )}
       {error && <span role="alert" style={{ fontSize: 13, color: "var(--danger)" }}>{error}</span>}
+    </Panel>
+  );
+}
+
+function OrderReviewBlock({ order }: { order: Order }) {
+  const uniqueItems = Array.from(new Map(order.items.map((it) => [it.slug, it])).values());
+  const [selectedSlug, setSelectedSlug] = useState(uniqueItems[0]?.slug ?? "");
+  const [stars, setStars] = useState(5);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string>();
+  const [doneSlugs, setDoneSlugs] = useState<string[]>([]);
+
+  if (!uniqueItems.length || order.status < 0) return null;
+
+  const submit = async () => {
+    setError(undefined);
+    if (message.trim().length < 10) {
+      setError("Bạn viết thêm vài dòng cảm nhận (tối thiểu 10 ký tự) nhé.");
+      return;
+    }
+    setBusy(true);
+    const r = await postJSON("/api/contact", {
+      type: "danh-gia",
+      product: selectedSlug,
+      subject: order.code,
+      name: order.buyer.name,
+      phone: order.buyer.phone,
+      stars,
+      message: message.trim(),
+    });
+    setBusy(false);
+    if (r.ok) {
+      setDoneSlugs((prev) => [...prev, selectedSlug]);
+      setMessage("");
+    } else {
+      setError(r.error ?? r.errors?.message ?? "Chưa gửi được đánh giá, bạn thử lại nhé.");
+    }
+  };
+
+  return (
+    <Panel style={{ padding: 20, display: "flex", flexDirection: "column", gap: 14 }}>
+      <h2 style={{ margin: 0, fontSize: 17, fontWeight: 500, color: "var(--text-strong)" }}>Đánh giá sản phẩm trong đơn này</h2>
+      <p style={{ margin: 0, fontSize: 13.5, color: "var(--text-muted)", lineHeight: 1.5 }}>
+        Đánh giá của bạn được lưu trực tiếp vào hệ thống kèm mã đơn <strong>{order.code}</strong> và gắn nhãn “Đã mua hàng” trên trang sản phẩm.
+      </p>
+      {uniqueItems.length > 1 && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          {uniqueItems.map((it) => (
+            <button
+              key={it.slug}
+              type="button"
+              onClick={() => { setSelectedSlug(it.slug); setError(undefined); }}
+              style={{
+                padding: "6px 12px",
+                borderRadius: 999,
+                fontSize: 13,
+                cursor: "pointer",
+                border: "1px solid " + (selectedSlug === it.slug ? "var(--primary)" : "var(--border-strong)"),
+                background: selectedSlug === it.slug ? "var(--primary)" : "transparent",
+                color: selectedSlug === it.slug ? "var(--text-on-primary)" : "var(--text-strong)",
+              }}
+            >
+              {it.name}{doneSlugs.includes(it.slug) ? " ✓" : ""}
+            </button>
+          ))}
+        </div>
+      )}
+      {doneSlugs.includes(selectedSlug) ? (
+        <div role="status" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, color: "var(--success)" }}>
+          <Icon name="circle-check" size={18} />
+          Đã lưu đánh giá cho sản phẩm này vào hệ thống.
+        </div>
+      ) : (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            submit();
+          }}
+          style={{ display: "flex", flexDirection: "column", gap: 12 }}
+        >
+          <div role="radiogroup" aria-label="Chọn số sao" style={{ display: "flex", alignItems: "center", gap: 4 }}>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <button
+                key={n}
+                type="button"
+                role="radio"
+                aria-checked={stars === n}
+                aria-label={`${n} sao`}
+                onClick={() => setStars(n)}
+                style={{ border: 0, background: "transparent", padding: 4, cursor: "pointer", color: n <= stars ? "var(--rating)" : "var(--paper-400)" }}
+              >
+                <Icon name="star" size={24} style={{ fill: n <= stars ? "currentColor" : "none" }} />
+              </button>
+            ))}
+            <span style={{ marginLeft: 8, fontSize: 13, color: "var(--text-muted)" }}>{stars} / 5 sao</span>
+          </div>
+          <Input
+            label="Cảm nhận của bạn"
+            required
+            textarea
+            rows={2}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            error={error}
+            placeholder="Chia sẻ trải nghiệm hương vị, đóng gói hoặc quy trình đặt hàng…"
+          />
+          <div>
+            <Button type="submit" disabled={busy} iconLeft="star">
+              {busy ? "Đang lưu đánh giá…" : "Gửi đánh giá vào hệ thống"}
+            </Button>
+          </div>
+        </form>
+      )}
     </Panel>
   );
 }
@@ -131,6 +245,8 @@ export default function OrderView({ order: initial, fresh }: { order: Order; fre
           {order.note && <div style={{ color: "var(--text-muted)" }}>Ghi chú: {order.note}</div>}
         </Panel>
       </div>
+
+      <OrderReviewBlock order={order} />
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
         <Button variant="secondary" iconLeft="repeat" onClick={() => addMany(order.items.map(({ slug, size, grade, qty }) => ({ slug, size, grade, qty })))}>Mua lại đơn này</Button>
