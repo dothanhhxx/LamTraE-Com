@@ -24,21 +24,27 @@ export class ProductRepository {
 
     const currentList = await JsonStore.readJson<Product[]>(PRODUCTS_FILE, []);
     const merged = [...currentList];
+    let changed = currentList.length === 0;
 
     for (const def of DEFAULT_PRODUCTS) {
       const idx = merged.findIndex((p) => p.slug === def.slug);
       if (idx < 0) {
-        merged.push(def);
-      } else if (merged[idx].deleted) {
-        // Khôi phục lại nếu bị xóa nhầm
-        merged[idx] = { ...def, active: true, deleted: false };
+        merged.push({ ...def, active: true, deleted: false });
+        changed = true;
+      } else if (merged[idx].deleted || merged[idx].active === false) {
+        // Khôi phục lại nếu bị xóa nhầm hoặc ẩn khiến danh mục trống
+        merged[idx] = { ...def, ...merged[idx], active: true, deleted: false };
+        changed = true;
       } else if (def.standardPh && !merged[idx].standardPh) {
         // Bổ sung ảnh hộp phổ thông (hạng Tiêu chuẩn), giữ nguyên giá/tồn kho đã chỉnh
         merged[idx] = { ...merged[idx], standardPh: def.standardPh };
+        changed = true;
       }
     }
 
-    await JsonStore.writeJson(PRODUCTS_FILE, merged);
+    if (changed) {
+      await JsonStore.writeJson(PRODUCTS_FILE, merged);
+    }
     return merged;
   }
 

@@ -215,6 +215,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
       infusions: "4 nước",
       tip: "Đậy nắp ấm khi hãm để giữ hương nhài.",
     },
+    active: true,
+    deleted: false,
   },
   {
     slug: "tra-thanh-nhiet-duong-tam",
@@ -249,6 +251,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
       infusions: "2 – 3 nước",
       tip: "Có thể thêm chút mật ong khi nước nguội bớt.",
     },
+    active: true,
+    deleted: false,
   },
   {
     slug: "hop-qua-trao-gui",

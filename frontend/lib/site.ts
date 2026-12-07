@@ -19,8 +19,8 @@ export const SITE = {
     bankName: "Vietcombank",
     account: "0000000000",
     holder: "LAM TRA",
-    /** Ảnh QR của chủ shop (tải từ app ngân hàng), đặt vào public/assets/. Nếu chưa có file, trang tự tạo mã VietQR từ số tài khoản. */
-    qrImage: "/assets/qr-thanh-toan.png",
+    /** Ảnh QR của chủ shop (tải từ app ngân hàng), đặt vào public/assets/. Để trống sẽ tự tạo mã VietQR (tránh lỗi 404). */
+    qrImage: "",
   },
   /** Thời gian chủ shop đối soát chuyển khoản và xác nhận đơn */
   confirmWithin: "30 phút",

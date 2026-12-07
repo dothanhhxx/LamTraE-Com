@@ -45,6 +45,26 @@ export default function OrderView({ order: initial, fresh }: { order: Order; fre
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+      <div
+        role="note"
+        style={{
+          display: "flex",
+          alignItems: "flex-start",
+          gap: 10,
+          padding: "12px 14px",
+          borderRadius: "var(--radius-md)",
+          background: "#FFF8E6",
+          border: "1px solid #E5C16C",
+          color: "#5C4209",
+          fontSize: 13,
+          lineHeight: 1.5,
+        }}
+      >
+        <Icon name="triangle-alert" size={18} color="#B47B00" />
+        <div>
+          <strong>Đơn hàng thử nghiệm (Test Mode):</strong> Không phát sinh giao dịch hay thu tiền thật · Student project – E-Business, Hanoi University.
+        </div>
+      </div>
       {fresh && (
         <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
           <Icon name="circle-check" size={36} color="var(--success)" />

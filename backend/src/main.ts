@@ -8,6 +8,7 @@ import { JsonStore } from "./infrastructure/persistence/json-store.js";
 import { adminKeyConfigured } from "./modules/auth/auth.service.js";
 import { authRoutes } from "./modules/auth/auth.routes.js";
 import { productsRoutes } from "./modules/products/products.routes.js";
+import { ProductRepository } from "./modules/products/product.repository.js";
 import { ordersRoutes } from "./modules/orders/orders.routes.js";
 import { messagesRoutes } from "./modules/messages/messages.routes.js";
 import { uploadsRoutes } from "./modules/uploads/uploads.routes.js";
@@ -66,6 +67,14 @@ async function bootstrap() {
     prefix: "/uploads/",
     decorateReply: false,
   });
+
+  // 4b. Đồng bộ danh mục sản phẩm chuẩn khi khởi động (bổ sung sản phẩm mới & tránh danh mục trống trên DB)
+  try {
+    const synced = await ProductRepository.syncDefaults(false);
+    console.log(`[LamTra API] Đã đồng bộ ${synced.filter((p) => !p.deleted && p.active !== false).length} sản phẩm đang bán.`);
+  } catch (err) {
+    server.log.warn({ err }, "[LamTra API] Không thể tự động đồng bộ sản phẩm khi khởi động");
+  }
 
   // 5. Health Check
   // Có chạm vào database để ping định kỳ (UptimeRobot) giữ cả Render lẫn Supabase không ngủ.

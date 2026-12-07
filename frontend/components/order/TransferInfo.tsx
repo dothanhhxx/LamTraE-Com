@@ -94,10 +94,18 @@ export default function TransferInfo({ amount, code }: { amount: number; code?: 
 
   return (
     <section aria-labelledby="ck-title" style={{ display: "flex", flexDirection: "column", gap: 14, padding: 16, borderRadius: "var(--radius-md)", background: "var(--primary-soft)", border: "1px solid var(--reu-200)" }}>
-      <h3 id="ck-title" style={{ margin: 0, display: "flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 500, color: "var(--primary)" }}>
-        <Icon name="qr-code" size={18} />
-        Thông tin chuyển khoản
+      <h3 id="ck-title" style={{ margin: 0, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8, fontSize: 15, fontWeight: 500, color: "var(--primary)" }}>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+          <Icon name="qr-code" size={18} />
+          Thông tin chuyển khoản
+        </span>
+        <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", padding: "3px 8px", borderRadius: 999, background: "#FFF3CD", color: "#6E4D05", border: "1px solid #E5C16C" }}>
+          Test Mode · Mô phỏng
+        </span>
       </h3>
+      <div style={{ fontSize: 12.5, lineHeight: 1.5, padding: "8px 10px", borderRadius: "var(--radius-sm)", background: "#FFF8E6", border: "1px solid #E5C16C", color: "#5C4209" }}>
+        <strong>Lưu ý Test Mode:</strong> Thông tin tài khoản và mã QR dưới đây chỉ dùng để minh họa cho đồ án sinh viên. Vui lòng <strong>không chuyển khoản tiền thật</strong>.
+      </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "stretch" }}>
         <figure style={{ flex: "0 0 auto", width: 160, boxSizing: "border-box", margin: "0 auto", padding: 8, background: "var(--surface-raised)", borderRadius: "var(--radius-sm)", border: "1px solid var(--border-hairline)", display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
           <span style={{ position: "relative", display: "block" }}>
