@@ -152,7 +152,7 @@ export default function Footer() {
         <div className="lt-ft-bottom">
           <div className="lt-ft-legal-box">
             <div className="lt-ft-copy">
-              <strong>© {year} {SITE.legal.company}</strong>
+              <strong>© {year} {SITE.legal.company} · Student project – E-Business, Hanoi University</strong>
               <span>{SITE.legal.regNotice} · Người đại diện: {SITE.legal.representative}</span>
               <span>Địa chỉ xưởng: {SITE.address} · Hotline: {SITE.phone} · Email: {SITE.email}</span>
               <small>
