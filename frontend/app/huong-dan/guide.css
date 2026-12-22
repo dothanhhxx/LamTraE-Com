@@ -1,0 +1,917 @@
+/* Hallmark · v2.0.0 · redesign: full · route: /huong-dan · brand: Lam Trà (Rêu/Kim/Paper tokens) */
+/* Hallmark · kept #cong-thuc-pha, #san-pham-noi-bat dropped; added #video-lam-tra (1080p brand film) */
+
+.lt-guide-page {
+  color: var(--text-body);
+  overflow-x: clip;
+}
+
+.lt-guide-section {
+  padding: clamp(48px, 6vw, 84px) 0;
+}
+
+/* ---------- Shared Section Header ---------- */
+.lt-guide-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 640px;
+}
+
+.lt-guide-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--tra-600);
+}
+
+.lt-guide-kicker::after {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.lt-guide-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.2vw, 52px);
+  font-weight: var(--fw-display);
+  line-height: 1.08;
+  letter-spacing: var(--ls-display);
+  color: var(--reu-800);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.lt-guide-title span {
+  color: var(--tra-500);
+}
+
+/* ---------- 1. Editorial Full-Bleed Hero ---------- */
+.lt-guide-hero {
+  position: relative;
+  color: var(--logo-cream);
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--reu-900) 94%, transparent) 0%,
+      color-mix(in srgb, var(--reu-900) 80%, transparent) 44%,
+      color-mix(in srgb, var(--reu-900) 38%, transparent) 78%,
+      color-mix(in srgb, var(--reu-900) 20%, transparent) 100%
+    ),
+    url("/assets/journey/thuong-tra.webp") center 42% / cover no-repeat,
+    var(--reu-900);
+  border-bottom: 1px solid color-mix(in srgb, var(--tra-400) 30%, transparent);
+}
+
+@media (max-width: 719px) {
+  .lt-guide-hero {
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--reu-900) 88%, transparent) 0%,
+        color-mix(in srgb, var(--reu-900) 76%, transparent) 55%,
+        color-mix(in srgb, var(--reu-900) 94%, transparent) 100%
+      ),
+      url("/assets/journey/thuong-tra.webp") center center / cover no-repeat,
+      var(--reu-900);
+  }
+}
+
+.lt-guide-hero-inner {
+  min-height: clamp(420px, 58vh, 560px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  padding-top: clamp(40px, 6vw, 72px);
+  padding-bottom: clamp(32px, 5vw, 52px);
+}
+
+.lt-guide-hero-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lt-guide-hero-emblem {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--tra-300) 45%, transparent);
+  display: block;
+}
+
+.lt-guide-hero-origin {
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--tra-300);
+}
+
+.lt-guide-hero-title {
+  margin: 0;
+  max-width: 640px;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 62px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--logo-cream);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.lt-guide-hero-title span {
+  display: block;
+  color: var(--tra-300);
+}
+
+.lt-guide-hero-lead {
+  margin: 0;
+  max-width: 520px;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.6;
+  color: var(--reu-100);
+}
+
+.lt-guide-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 4px;
+}
+
+.lt-guide-hero-sec {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--logo-cream);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--tra-300) 65%, transparent);
+  text-underline-offset: 5px;
+  transition: color var(--dur-base) var(--ease-out), text-decoration-color var(--dur-base) var(--ease-out);
+}
+
+.lt-guide-hero-sec:hover {
+  color: var(--tra-300);
+  text-decoration-color: var(--tra-300);
+}
+
+.lt-guide-hero-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  width: 100%;
+  margin-top: clamp(12px, 2vw, 24px);
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--logo-cream) 18%, transparent);
+}
+
+.lt-guide-hero-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--reu-100);
+  text-decoration: none;
+  transition: color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.lt-guide-hero-jump:hover {
+  color: var(--tra-300);
+  transform: translateY(-1px);
+}
+
+.lt-guide-hero-sec:focus-visible,
+.lt-guide-hero-jump:focus-visible,
+.lt-guide-film-cover:focus-visible,
+.lt-guide-film-fs-btn:focus-visible,
+.lt-guide-btn-gold:focus-visible,
+.lt-guide-btn-outline-light:focus-visible {
+  outline: 2px solid var(--tra-300);
+  outline-offset: 2px;
+}
+
+.lt-guide-channel-item:focus-visible,
+.lt-guide-qr-summary:focus-visible,
+.lt-guide-qr-field select:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- 2. Brand Film Theater (Full HD 1080p) ---------- */
+.lt-guide-film-section {
+  padding-bottom: clamp(36px, 4.5vw, 56px);
+}
+
+.lt-guide-film-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.lt-guide-film-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: clamp(20px, 2.6vw, 28px);
+}
+
+.lt-guide-film-subrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.lt-guide-film-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.2vw, 52px);
+  font-weight: var(--fw-display);
+  line-height: 1.08;
+  letter-spacing: var(--ls-display);
+  color: var(--reu-800);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.lt-guide-film-lead {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--text-body);
+  max-width: none;
+}
+
+.lt-guide-film-rule {
+  flex: 1 1 24px;
+  min-width: 24px;
+  height: 1px;
+  background: color-mix(in srgb, var(--tra-400) 45%, transparent);
+}
+
+.lt-guide-film-origin {
+  flex-shrink: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--tra-600);
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .lt-guide-film-subrow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .lt-guide-film-rule {
+    display: none;
+  }
+}
+
+.lt-guide-film-theater {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--reu-900);
+  border: 1px solid color-mix(in srgb, var(--tra-400) 42%, transparent);
+  box-shadow: var(--shadow-lg);
+}
+
+.lt-guide-film-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: var(--reu-900);
+}
+
+.lt-guide-film-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--reu-900);
+}
+
+.lt-guide-film-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--reu-900) 10%, transparent) 0%,
+    color-mix(in srgb, var(--reu-900) 28%, transparent) 100%
+  );
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.lt-guide-film-cover:hover {
+  background: color-mix(in srgb, var(--reu-900) 18%, transparent);
+}
+
+.lt-guide-film-play {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  background: color-mix(in srgb, var(--reu-900) 86%, transparent);
+  border: 1.5px solid var(--tra-300);
+  color: var(--logo-cream);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+
+.lt-guide-film-cover:hover .lt-guide-film-play {
+  transform: scale(1.06);
+  background: var(--tra-300);
+  color: var(--reu-900);
+}
+
+.lt-guide-film-cover:active .lt-guide-film-play {
+  transform: scale(0.98);
+}
+
+.lt-guide-film-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 24px;
+  color: var(--reu-100);
+}
+
+.lt-guide-film-error p {
+  margin: 0;
+  max-width: 460px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.lt-guide-film-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lt-guide-film-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 14px 20px;
+  background: var(--reu-800);
+  border-top: 1px solid color-mix(in srgb, var(--tra-300) 24%, transparent);
+}
+
+.lt-guide-film-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-small);
+}
+
+.lt-guide-film-quality {
+  font-weight: var(--fw-bold);
+  color: var(--tra-300);
+  white-space: nowrap;
+}
+
+.lt-guide-film-sep {
+  width: 1px;
+  height: 14px;
+  background: color-mix(in srgb, var(--tra-300) 35%, transparent);
+}
+
+.lt-guide-film-duration {
+  color: var(--reu-100);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lt-guide-film-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lt-guide-film-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lt-guide-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--tra-300);
+  background: var(--tra-300);
+  color: var(--reu-900);
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.lt-guide-btn-gold:hover {
+  background: var(--tra-400);
+  color: var(--reu-900);
+  transform: translateY(-1px);
+}
+
+.lt-guide-btn-gold:active {
+  transform: translateY(1px);
+}
+
+.lt-guide-btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--logo-cream) 36%, transparent);
+  background: transparent;
+  color: var(--logo-cream);
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.lt-guide-btn-outline-light:hover {
+  border-color: var(--tra-300);
+  background: color-mix(in srgb, var(--logo-cream) 8%, transparent);
+  color: var(--logo-cream);
+  transform: translateY(-1px);
+}
+
+.lt-guide-btn-outline-light:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 767px) {
+  .lt-guide-film-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .lt-guide-film-meta {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding-bottom: 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--tra-300) 18%, transparent);
+  }
+
+  .lt-guide-film-sep {
+    display: none;
+  }
+
+  .lt-guide-film-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+  }
+
+  .lt-guide-film-fs-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .lt-guide-film-socials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+
+  .lt-guide-film-socials .lt-guide-btn-outline-light {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+/* ---------- 3. Official Channels (Matches Homepage .lt-follow) ---------- */
+.lt-guide-channels {
+  border-top: 1px solid color-mix(in srgb, var(--tra-400) 24%, transparent);
+}
+.lt-guide-channels-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .lt-guide-channels-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+.lt-guide-channels-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.lt-guide-channels-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 700;
+  line-height: 1.04;
+  color: var(--tra-500);
+}
+
+.lt-guide-channels-title span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-ui);
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+  color: var(--reu-800);
+}
+
+.lt-guide-channels-note {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
+}
+
+.lt-guide-torn-photo {
+  margin: 8px 0 0;
+  width: 100%;
+}
+
+.lt-guide-torn-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 526 / 262;
+  object-fit: cover;
+  -webkit-mask: url("/assets/bg/torn-mask.svg") center / 100% 100% no-repeat;
+  mask: url("/assets/bg/torn-mask.svg") center / 100% 100% no-repeat;
+}
+
+.lt-guide-channel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lt-guide-channel-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-card);
+  color: var(--text-strong);
+  text-decoration: none;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.lt-guide-channel-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--tra-400);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-strong);
+}
+
+.lt-guide-channel-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background: var(--reu-800);
+  color: var(--tra-300);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lt-guide-channel-item.is-accent .lt-guide-channel-icon {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.lt-guide-channel-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lt-guide-channel-copy strong {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--reu-800);
+}
+
+.lt-guide-channel-copy span {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.lt-guide-channel-arrow {
+  color: var(--tra-600);
+  flex-shrink: 0;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.lt-guide-channel-item:hover .lt-guide-channel-arrow {
+  transform: translateX(3px);
+}
+
+.lt-guide-channel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* ---------- 3. Care & Guarantee Strip (Matches Homepage .lt-service) ---------- */
+.lt-guide-care {
+  padding: clamp(44px, 5vw, 68px) 0 clamp(56px, 7vw, 88px);
+  border-top: 1px solid color-mix(in srgb, var(--tra-400) 28%, transparent);
+  border-bottom: 0;
+}
+
+.lt-guide-care-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .lt-guide-care-grid {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 2.22fr);
+    gap: 44px;
+  }
+}
+
+.lt-guide-care-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 720px) {
+  .lt-guide-care-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.lt-guide-care-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--surface-card) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tra-400) 32%, transparent);
+  color: var(--tra-500);
+}
+
+.lt-guide-care-item h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  line-height: 1.35;
+  color: var(--reu-800);
+}
+
+.lt-guide-care-item p {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+/* ---------- 4. Packaging QR Generator ---------- */
+.lt-guide-qr-section {
+  padding: clamp(36px, 4.5vw, 56px) 0 clamp(56px, 7vw, 88px);
+}
+
+.lt-guide-qr-details {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-card);
+  overflow: hidden;
+}
+
+.lt-guide-qr-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 20px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--reu-800);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.lt-guide-qr-summary::-webkit-details-marker {
+  display: none;
+}
+
+.lt-guide-qr-summary:hover {
+  background: var(--bg-sunken);
+}
+
+.lt-guide-qr-summary-icon {
+  color: var(--primary);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.lt-guide-qr-summary-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.lt-guide-qr-chevron {
+  display: inline-flex;
+  color: var(--text-muted);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.lt-guide-qr-details[open] .lt-guide-qr-chevron {
+  transform: rotate(90deg);
+}
+
+.lt-guide-qr-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.lt-guide-qr-preview {
+  margin: 0;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--paper-50);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.lt-guide-qr-preview img {
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+.lt-guide-qr-preview figcaption {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  color: var(--reu-800);
+}
+
+.lt-guide-qr-controls {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lt-guide-qr-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--text-strong);
+}
+
+.lt-guide-qr-field select {
+  width: 100%;
+  max-width: 460px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-raised);
+  color: var(--text-strong);
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+}
+
+.lt-guide-qr-link-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-hairline);
+}
+
+.lt-guide-qr-link-box code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--primary);
+  word-break: break-all;
+}
+
+.lt-guide-qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lt-guide-qr-note {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .lt-guide-page *,
+  .lt-guide-page *::before,
+  .lt-guide-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .lt-guide-channel-item:hover,
+  .lt-guide-hero-jump:hover,
+  .lt-guide-film-cover:hover .lt-guide-film-play,
+  .lt-guide-film-fs-btn:hover,
+  .lt-guide-btn-gold:hover,
+  .lt-guide-btn-outline-light:hover {
+    transform: none;
+  }
+}

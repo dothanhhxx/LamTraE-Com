@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import "./guide.css";
 import QrGuideHub from "@/components/info/QrGuideHub";
 import { ProductApiService } from "@/services/products.api";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Cẩm nang thưởng trà & Hướng dẫn pha trà",
+  title: "Phim giới thiệu & Kết nối Lam Trà",
   description:
-    "Xem video hướng dẫn pha trà Thái Nguyên chuẩn vị, đồng hồ bấm giờ hãm trà, cách bảo quản và kết nối nhanh với Facebook, Zalo Lam Trà.",
+    "Xem phim giới thiệu Lam Trà chất lượng Full HD 1080p và kết nối nhanh Fanpage Facebook, kênh TikTok, Zalo tư vấn.",
 };
 
 export default async function QrGuidePage({

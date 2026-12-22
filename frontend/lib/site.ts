@@ -11,8 +11,8 @@ export const SITE = {
   zalo: "0949992493",
   email: "Lamtra.tea@gmail.com",
   hours: "8:00 – 21:00 · Thứ 2 – Chủ nhật",
-  facebook: "https://facebook.com/",
-  tiktok: "https://tiktok.com/",
+  facebook: "https://www.facebook.com/lamtra.tea",
+  tiktok: "https://www.tiktok.com/@lamtrafall26",
   /** Tài khoản nhận chuyển khoản. bankId là mã ngân hàng theo danh sách của VietQR (VCB, TCB, MB, ACB…). */
   bank: {
     bankId: "VCB",
