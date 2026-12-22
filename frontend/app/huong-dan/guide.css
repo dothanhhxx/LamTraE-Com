@@ -234,17 +234,18 @@
   margin-bottom: clamp(20px, 2.6vw, 28px);
 }
 
-.lt-guide-film-subrow {
+.lt-guide-film-titlerow {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
   width: 100%;
 }
 
 .lt-guide-film-title {
   margin: 0;
+  flex-shrink: 1;
   font-family: var(--font-display);
-  font-size: clamp(32px, 4.2vw, 52px);
+  font-size: clamp(30px, 3.8vw, 48px);
   font-weight: var(--fw-display);
   line-height: 1.08;
   letter-spacing: var(--ls-display);
@@ -262,7 +263,7 @@
 }
 
 .lt-guide-film-rule {
-  flex: 1 1 24px;
+  flex: 1 1 32px;
   min-width: 24px;
   height: 1px;
   background: color-mix(in srgb, var(--tra-400) 45%, transparent);
@@ -277,11 +278,11 @@
   white-space: nowrap;
 }
 
-@media (max-width: 1023px) {
-  .lt-guide-film-subrow {
+@media (max-width: 899px) {
+  .lt-guide-film-titlerow {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 4px;
   }
 
   .lt-guide-film-rule {

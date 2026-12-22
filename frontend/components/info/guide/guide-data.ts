@@ -82,7 +82,7 @@ export const CARE_PILLARS = [
 ] as const;
 
 export const GUIDE_NAV_LINKS = [
-  { href: "#video-lam-tra", icon: "video", label: "Phim giới thiệu" },
+  { href: "#video-lam-tra", icon: "video", label: "Văn hoá vùng chè" },
   { href: "#ket-noi-nhanh", icon: "facebook", label: "Kênh chính thức" },
   { href: "#an-tam-thuong-tra", icon: "shield-check", label: "An tâm thưởng trà" },
   { href: "/san-pham", icon: "store", label: "Cửa hàng trà" },

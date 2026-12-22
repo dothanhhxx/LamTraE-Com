@@ -79,13 +79,13 @@ export default function QrGuideHub({
           </h1>
 
           <p className="lt-guide-hero-lead">
-            Xem phim giới thiệu chất lượng cao và truy cập nhanh Fanpage Facebook, kênh TikTok, Zalo tư vấn cùng chính sách chăm sóc của Lam Trà.
+            Khám phá câu chuyện văn hoá vùng đất chè Tân Cương, Thái Nguyên và kết nối nhanh Fanpage Facebook, kênh TikTok, Zalo tư vấn của Lam Trà.
           </p>
 
           <div className="lt-guide-hero-actions">
             <a href="#video-lam-tra" className="lt-hero-cta-btn">
               <Icon name="play" size={16} />
-              <span>Xem phim giới thiệu</span>
+              <span>Câu chuyện văn hoá vùng chè</span>
             </a>
             <a href="#ket-noi-nhanh" className="lt-guide-hero-sec">
               <Icon name="arrow-right" size={16} />

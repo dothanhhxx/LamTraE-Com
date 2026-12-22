@@ -6,9 +6,9 @@ import { ProductApiService } from "@/services/products.api";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Phim giới thiệu & Kết nối Lam Trà",
+  title: "Câu chuyện văn hoá vùng chè & Kết nối Lam Trà",
   description:
-    "Xem phim giới thiệu Lam Trà chất lượng Full HD 1080p và kết nối nhanh Fanpage Facebook, kênh TikTok, Zalo tư vấn.",
+    "Khám phá câu chuyện văn hoá vùng đất chè Tân Cương, Thái Nguyên chất lượng Full HD 1080p và kết nối nhanh Fanpage Facebook, kênh TikTok, Zalo tư vấn.",
 };
 
 export default async function QrGuidePage({

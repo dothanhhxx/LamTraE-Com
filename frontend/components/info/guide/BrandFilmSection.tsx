@@ -57,16 +57,16 @@ export default function BrandFilmSection() {
       <div className="lt-container">
         <div className="lt-guide-film-wrap">
           <header className="lt-guide-film-head">
-            <h2 id="heading-film" className="lt-guide-film-title">
-              Phim giới thiệu Lam Trà
-            </h2>
-            <div className="lt-guide-film-subrow">
-              <p className="lt-guide-film-lead">
-                Hành trình từ đồi chè Tân Cương, Thái Nguyên đến chén trà trọn vị — phát trực tiếp chất lượng Full HD 1080p.
-              </p>
+            <div className="lt-guide-film-titlerow">
+              <h2 id="heading-film" className="lt-guide-film-title">
+                Câu chuyện văn hoá vùng đất chè
+              </h2>
               <span className="lt-guide-film-rule" aria-hidden="true" />
               <span className="lt-guide-film-origin">Tân Cương, Thái Nguyên</span>
             </div>
+            <p className="lt-guide-film-lead">
+              Thước phim ghi lại hành trình từ nương chè sương sớm đến chén trà trọn vị — phát trực tiếp chất lượng Full HD 1080p.
+            </p>
           </header>
 
           <div className="lt-guide-film-theater">
@@ -108,7 +108,7 @@ export default function BrandFilmSection() {
                     controls={started}
                     playsInline
                     preload="metadata"
-                    aria-label="Phim giới thiệu Lam Trà chất lượng Full HD 1080p"
+                    aria-label="Câu chuyện văn hoá vùng đất chè Tân Cương, Thái Nguyên — chất lượng Full HD 1080p"
                     onPlay={() => setStarted(true)}
                     onEnded={() => setStarted(false)}
                     onError={() => setLoadError(true)}
@@ -118,7 +118,7 @@ export default function BrandFilmSection() {
                       type="button"
                       className="lt-guide-film-cover"
                       onClick={handlePlay}
-                      aria-label="Phát phim giới thiệu Lam Trà"
+                      aria-label="Phát video câu chuyện văn hoá vùng đất chè Tân Cương, Thái Nguyên"
                     >
                       <span className="lt-guide-film-play" aria-hidden="true">
                         <Icon name="play" size={28} />
